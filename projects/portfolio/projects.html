@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects — Ahmad Syahmi Zufayri</title>
+  <meta name="description" content="Browse Unity, OpenGL, Blender and motion graphics projects by Ahmad Syahmi Zufayri, plus an in-progress AR indoor navigation project." />
+
+  <!-- SEO and sharing -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://mie02.github.io/Syahmi-Projects-Bosan2/projects/portfolio/projects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ahmad Syahmi Zufayri" />
+  <meta property="og:title" content="Projects — Ahmad Syahmi Zufayri" />
+  <meta property="og:description" content="Browse Unity, OpenGL, Blender and motion graphics projects by Ahmad Syahmi Zufayri, plus an in-progress AR indoor navigation project." />
+  <meta property="og:url" content="https://mie02.github.io/Syahmi-Projects-Bosan2/projects/portfolio/projects.html" />
+  <meta property="og:image" content="https://mie02.github.io/Syahmi-Projects-Bosan2/projects/portfolio/images/cf5.png" />
+  <meta property="og:image:alt" content="OpenGL campus scene" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projects — Ahmad Syahmi Zufayri" />
+  <meta name="twitter:description" content="Browse Unity, OpenGL, Blender and motion graphics projects by Ahmad Syahmi Zufayri, plus an in-progress AR indoor navigation project." />
+  <meta name="twitter:image" content="https://mie02.github.io/Syahmi-Projects-Bosan2/projects/portfolio/images/cf5.png" />
+  <!-- /SEO and sharing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="legacy.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="journey.css">
+
+  <script defer src="script.js"></script>
+  <script defer src="experience.js"></script>
+  <script type="module" src="scene.js"></script>
+</head>
+<body class="apple-theme inner-page" data-page="inner">
+  <div class="scene-stage ambient-universe" id="scene-interaction" aria-hidden="true"><div class="scene-fallback"><div class="fallback-orbit"></div><div class="fallback-world"></div><div class="fallback-moon"></div></div><canvas id="universe" aria-hidden="true"></canvas></div>
+  <div class="page-transition" id="page-transition" aria-hidden="true"><span class="page-transition-orbit"></span><span class="page-transition-label">A new perspective.</span></div>
+
+  <a class="skip-link" href="#smooth-wrapper">Skip to content</a>
+
+  <header class="nav" id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="index.html" aria-label="Ahmad Syahmi home">syz<span class="logo-star" aria-hidden="true">&#10035;</span></a>
+      <nav class="links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active" aria-current="page">Projects</a>
+        <a href="biodata.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" type="button" aria-controls="mobileMenu" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true" hidden inert>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="biodata.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main id="smooth-wrapper" tabindex="-1">
+    <div id="smooth-content">
+
+      <!-- HERO SECTION -->
+      <section class="hero section-padding" data-space-chapter="orbit">
+        <div class="container text-center">
+          <div class="eyebrow reveal-up eyebrow-style-1">THE WORK / 01&mdash;07</div>
+          <h1 class="hero-title reveal-up hero-title-style-74" data-reveal>Ideas, brought<br>to life.</h1>
+          <p class="hero-subtitle reveal-up hero-subtitle-style-75" data-reveal>
+            INTERACTIVE GAMES &middot; 3D RENDERS &middot; MOTION GRAPHICS
+          </p>
+        </div>
+      </section>
+
+      <!-- PROJECTS GRID -->
+      <section class="expertise section-padding expertise-style-61" data-space-chapter="work">
+        <div class="container">
+          <h2 class="visually-hidden" id="project-collection-title">Projects</h2>
+          <div class="project-filter-bar">
+            <div class="project-filters" role="group" aria-label="Filter projects">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true" aria-controls="project-grid">All</button>
+              <button class="filter-chip" type="button" data-filter="unity" aria-pressed="false" aria-controls="project-grid">Unity</button>
+              <button class="filter-chip" type="button" data-filter="opengl" aria-pressed="false" aria-controls="project-grid">OpenGL</button>
+              <button class="filter-chip" type="button" data-filter="blender" aria-pressed="false" aria-controls="project-grid">Blender</button>
+              <button class="filter-chip" type="button" data-filter="motion" aria-pressed="false" aria-controls="project-grid">Motion</button>
+              <button class="filter-chip" type="button" data-filter="ar" aria-pressed="false" aria-controls="project-grid">AR</button>
+            </div>
+            <p id="project-filter-status" class="filter-status" role="status" aria-live="polite">7 projects</p>
+          </div>
+          <div class="grid grid-3 project-grid" id="project-grid">
+
+            <a href="projects/drag-and-drop-game.html" data-project-tags="unity" class="project-card card-3d project-card-style-76">
+              <div class="div-style-77">COMPLETED</div>
+              <div class="project-img-wrapper">
+                <picture><source srcset="images/dd3.webp" type="image/webp"><img src="images/dd3.png" alt="Educational Flashcard drag-and-drop game with answer boxes and a timer" loading="lazy" width="602" height="229" decoding="async"></picture>
+              </div>
+              <div class="project-info">
+                <h3>Drag &amp; Drop Game</h3>
+                <p class="p-style-78">Unity &middot; C# &middot; UI/UX</p>
+              </div>
+            </a>
+
+            <a href="projects/opengl-cafeteria.html" data-project-tags="opengl" class="project-card card-3d project-card-style-79">
+              <div class="div-style-77">COMPLETED</div>
+              <div class="project-img-wrapper">
+                <picture><source srcset="images/cf5.webp" type="image/webp"><img src="images/cf5.png" alt="OpenGL campus scene with buildings, trees and a landscaped courtyard" loading="lazy" width="602" height="413" decoding="async"></picture>
+              </div>
+              <div class="project-info">
+                <h3>OpenGL 3D Cafeteria</h3>
+                <p class="p-style-78">C++ &middot; OpenGL &middot; WebGL</p>
+              </div>
+            </a>
+
+            <a href="projects/motion-graphics.html" data-project-tags="motion" class="project-card card-3d project-card-style-80">
+              <div class="div-style-77">COMPLETED</div>
+              <div class="project-img-wrapper">
+                <picture><source srcset="images/mg4.webp" type="image/webp"><img src="images/mg4.png" alt="After Effects composition with a framed video and animation timeline" loading="lazy" width="602" height="267" decoding="async"></picture>
+              </div>
+              <div class="project-info">
+                <h3>Motion Graphics</h3>
+                <p class="p-style-78">After Effects &middot; Typography</p>
+              </div>
+            </a>
+
+            <a href="projects/computer-animation.html" data-project-tags="blender" class="project-card card-3d project-card-style-76">
+              <div class="div-style-77">COMPLETED</div>
+              <div class="project-img-wrapper">
+                <picture><source srcset="images/ca4.webp" type="image/webp"><img src="images/ca4.png" alt="Blender viewport showing a cluster of dark rigid-body objects" loading="lazy" width="602" height="308" decoding="async"></picture>
+              </div>
+              <div class="project-info">
+                <h3>Computer Animation</h3>
+                <p class="p-style-78">Blender &middot; Rigid Body</p>
+              </div>
+            </a>
+
+            <a href="projects/blender-workshop-2.html" data-project-tags="blender" class="project-card card-3d project-card-style-79">
+              <div class="div-style-77">COMPLETED</div>
+              <div class="project-img-wrapper">
+                <picture><source srcset="images/ws1.webp" type="image/webp"><img src="images/ws1.png" alt="Blender workspace comparing color and grayscale renders of an interior scene" loading="lazy" width="602" height="325" decoding="async"></picture>
+              </div>
+              <div class="project-info">
+                <h3>Blender Rendering Workshop</h3>
+                <p class="p-style-78">Blender &middot; Lighting &middot; Render</p>
+              </div>
+            </a>
+
+            <a href="projects/bujang-lapok.html" data-project-tags="motion" class="project-card card-3d project-card-style-80">
+              <div class="div-style-77">COMPLETED</div>
+              <div class="project-img-wrapper">
+                <div class="preview-pending"><span>Premiere Pro / Film</span><strong>Preview coming soon</strong><span>Bujang Lapok Recreate</span></div>
+              </div>
+              <div class="project-info">
+                <h3>Bujang Lapok Recreate</h3>
+                <p class="p-style-78">Premiere Pro &middot; Color Grade</p>
+              </div>
+            </a>
+
+            <a href="projects/fyp-ar-navigation.html" data-project-tags="ar" class="project-card card-3d project-card-style-76">
+              <div class="div-style-77">IN PROGRESS</div>
+              <div class="project-fyp-preview" aria-hidden="true"><span>AR</span><span>FTMK</span></div>
+              <div class="project-info"><h3>AR Indoor Navigation</h3><p class="p-style-78">Final Year Project · FTMK building</p></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="object-lab section-shell" data-space-chapter="toolkit" aria-label="Interactive 3D study"><div class="object-copy" data-reveal><p class="eyebrow">Explore in 3D</p><h2>The work, from another angle.</h2><p>A procedural display presents a frame from the Unity learning game. Drag to turn it and explore a different perspective.</p><span class="object-hint">Drag to rotate. Arrow keys work too.</span></div><div class="object-viewer" data-object-viewer data-object-kind="screen" data-object-image="images/dd3.webp" tabindex="0" role="group" aria-label="Interactive screen study. Drag or use arrow keys to rotate. Press Home to reset."><canvas data-object-canvas aria-hidden="true"></canvas><div class="object-fallback"><span aria-hidden="true">&#9671;</span><p>Screen study</p></div><button type="button" class="object-reset" data-object-reset>Reset view &#8634;</button></div></section>
+
+  </main>
+
+      <footer data-space-chapter="contact" class="footer">
+        <div class="container text-center">
+          <a class="hub-link" href="../../index.html">&#8599; Project Hub</a>
+          <p class="p-style-28">
+            &copy; <span id="year"></span> Ahmad Syahmi Zufayri &middot; Interactive media &amp; creative development
+          </p>
+        </div>
+      </footer>
+
+
+  <aside class="motion-dock" aria-label="Animation controls"><span class="motion-dock-orbit" aria-hidden="true">&#9680;</span><button type="button" id="global-motion" aria-pressed="false"><span data-motion-label data-global-motion-label>Pause animations</span></button></aside>
+
+</body>
+</html>
