@@ -5,10 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mie's Project Hub</title>
   <meta name="description" content="A personal dashboard of Mie's projects — AR/VR, AI, web apps, games, and tools." />
+  <meta property="og:title" content="Mie's Project Hub" />
+  <meta property="og:description" content="A personal dashboard of Mie's projects — AR/VR, AI, web apps, games, and tools." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='56'>◆</text></svg>" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-scene-mode="hub" data-scene-preset="hero" data-scene-mood="cyan">
+
+  <!-- Full-bleed Three.js PBR 3D Stage -->
+  <div id="scene-3d-root" aria-hidden="true"></div>
 
   <!-- HUD corner brackets -->
   <div class="hud-corner tl" aria-hidden="true"></div>
@@ -16,8 +29,16 @@
   <div class="hud-corner bl" aria-hidden="true"></div>
   <div class="hud-corner br" aria-hidden="true"></div>
 
-  <!-- Starfield -->
-  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+  <!-- Quick exit button visible only in full-screen 3D Stage mode -->
+  <button
+    type="button"
+    id="stage-back-hub-btn"
+    class="stage-back-btn"
+    hidden
+    aria-label="Return to Project Hub"
+  >
+    ← Back to Hub
+  </button>
 
   <div class="page-wrap">
 
@@ -27,9 +48,27 @@
         <span class="logo-text">MIE'S PROJECT HUB</span>
         <span class="logo-sub">// Mission Control</span>
       </div>
-      <div class="header-status">
-        <div class="pulse-dot" aria-hidden="true"></div>
-        Systems online
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="hdr-btn"
+          data-view-mode="stage"
+          aria-pressed="false"
+        >
+          3D Stage
+        </button>
+        <button
+          type="button"
+          class="hdr-btn hdr-btn-accent"
+          data-open-video-studio
+        >
+          Animate Photo
+        </button>
+        <div class="header-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Systems online
+        </div>
       </div>
     </header>
 
@@ -84,6 +123,209 @@
 
   </div>
 
+  <!-- ── Collapsible Bottom-Center 3D Control Dock ──────────── -->
+  <button
+    type="button"
+    id="dock-expand-btn"
+    class="dock-expand-tab"
+    hidden
+    aria-label="Show 3D Stage Controls"
+  >
+    ◆ 3D Controls (H)
+  </button>
+
+  <aside
+    id="stage-dock"
+    class="stage-dock"
+    aria-label="3D Stage Controls"
+  >
+    <div class="dock-group" role="group" aria-label="View mode">
+      <button type="button" class="dock-btn active" data-view-mode="hub" aria-pressed="true">Hub</button>
+      <button type="button" class="dock-btn" data-view-mode="stage" aria-pressed="false">3D Stage</button>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <div class="dock-group" role="group" aria-label="Camera presets">
+      <button type="button" class="dock-btn active" data-cam-preset="hero" aria-pressed="true">Hero</button>
+      <button type="button" class="dock-btn" data-cam-preset="orbit" aria-pressed="false">Orbit</button>
+      <button type="button" class="dock-btn" data-cam-preset="top" aria-pressed="false">Top</button>
+      <button type="button" class="dock-btn" data-cam-preset="closeup" aria-pressed="false">Close-up</button>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <div class="dock-group" role="group" aria-label="Lighting mood">
+      <button type="button" class="dock-btn active" data-mood="cyan" aria-pressed="true">Cyan</button>
+      <button type="button" class="dock-btn" data-mood="eclipse" aria-pressed="false">Eclipse</button>
+      <button type="button" class="dock-btn" data-mood="nebula" aria-pressed="false">Nebula</button>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <div class="dock-sliders">
+      <label class="dock-slider-label" for="slider-explode">
+        <span>Explode</span>
+        <input type="range" id="slider-explode" min="0" max="100" value="0" step="1" />
+        <output id="val-explode" for="slider-explode">0%</output>
+      </label>
+
+      <label class="dock-slider-label" for="slider-speed">
+        <span>Speed</span>
+        <input type="range" id="slider-speed" min="0" max="2.5" value="1" step="0.1" />
+        <output id="val-speed" for="slider-speed">1.0x</output>
+      </label>
+    </div>
+
+    <div class="dock-group">
+      <button type="button" id="btn-pause-3d" class="dock-btn" aria-pressed="false">Pause</button>
+      <button type="button" class="dock-btn dock-btn-accent" data-open-video-studio>Animate Photo</button>
+      <button
+        type="button"
+        id="dock-collapse-btn"
+        class="dock-btn dock-btn-ghost"
+        title="Hide 3D dock (H)"
+        aria-label="Hide 3D dock"
+      >
+        Hide
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Photo-to-Video Animation Studio Modal ──────────────── -->
+  <div
+    id="video-studio-modal"
+    class="studio-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-studio-title"
+    hidden
+  >
+    <div class="studio-modal-panel">
+      <div class="studio-modal-header">
+        <div>
+          <h2 id="video-studio-title" class="studio-modal-title">Photo-to-Video Studio</h2>
+          <p class="studio-modal-sub">Upload a photo or capture the live 3D stage, pick 16:9 or 9:16, and animate it into video.</p>
+        </div>
+        <button type="button" id="video-modal-close" class="studio-close-btn" aria-label="Close Photo-to-Video Studio">✕</button>
+      </div>
+
+      <div class="studio-modal-body">
+        <div class="studio-col">
+          <div id="video-dropzone" class="studio-dropzone">
+            <input
+              type="file"
+              id="video-photo-input"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+            />
+            <div class="dropzone-actions">
+              <p class="dropzone-label">Drop a PNG, JPEG, or WebP photo here</p>
+              <div class="dropzone-btn-row">
+                <button type="button" id="btn-choose-photo" class="studio-btn">Choose Photo</button>
+                <button type="button" id="btn-capture-3d" class="studio-btn studio-btn-secondary">Capture 3D Frame</button>
+              </div>
+            </div>
+
+            <div id="video-source-preview-wrap" class="source-preview-wrap" hidden>
+              <img id="video-source-preview" class="source-preview-img" alt="Selected source photo preview" />
+              <div class="source-preview-bar">
+                <span id="video-source-meta" class="source-preview-meta"></span>
+                <button type="button" id="btn-clear-photo" class="studio-link-btn">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-field">
+            <span class="studio-field-label">Aspect Ratio</span>
+            <div class="aspect-toggle-row" role="group" aria-label="Video aspect ratio">
+              <button
+                type="button"
+                class="aspect-btn active"
+                data-aspect-ratio="16:9"
+                aria-pressed="true"
+              >
+                <span class="aspect-icon landscape" aria-hidden="true"></span>
+                <span>16:9 Landscape</span>
+              </button>
+              <button
+                type="button"
+                class="aspect-btn"
+                data-aspect-ratio="9:16"
+                aria-pressed="false"
+              >
+                <span class="aspect-icon portrait" aria-hidden="true"></span>
+                <span>9:16 Portrait</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-field">
+            <label class="studio-field-label" for="video-motion-prompt">Motion Prompt</label>
+            <textarea
+              id="video-motion-prompt"
+              class="studio-textarea"
+              rows="3"
+              placeholder="Describe the camera move and animation (e.g. Slow cinematic orbit with glowing volumetric light streaks)…"
+            >Slow cinematic orbital camera drift with realistic metallic reflections and subtle floating light particles</textarea>
+            <div class="prompt-presets">
+              <button
+                type="button"
+                class="prompt-chip"
+                data-motion-prompt="Slow cinematic orbital camera sweep around the subject with soft volumetric rim lighting"
+              >
+                Orbital sweep
+              </button>
+              <button
+                type="button"
+                class="prompt-chip"
+                data-motion-prompt="Gentle atmospheric push-in with subtle depth-of-field bokeh and natural motion"
+              >
+                Dramatic push-in
+              </button>
+              <button
+                type="button"
+                class="prompt-chip"
+                data-motion-prompt="Smooth crane rise revealing the full scene with crisp studio highlights"
+              >
+                Crane reveal
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-generate-video" class="studio-generate-btn" disabled>
+            Generate 16:9 Video
+          </button>
+
+          <div id="video-status-box" class="studio-status-box" role="status" aria-live="polite" hidden></div>
+          <div id="video-error-box" class="studio-error-box" role="alert" hidden></div>
+        </div>
+
+        <div class="studio-col studio-output-col">
+          <div class="studio-field-label">Animated Video Output</div>
+          <div id="video-result-wrap" class="video-result-wrap" hidden>
+            <video
+              id="video-result-player"
+              class="video-result-player"
+              controls
+              autoplay
+              loop
+              playsinline
+              data-aspect-ratio="16:9"
+            ></video>
+            <div class="video-result-actions">
+              <a id="video-download-link" class="studio-btn" download="animated-16x9.mp4">Download Video</a>
+            </div>
+          </div>
+          <div class="video-placeholder-hint">
+            Your generated video will play here once ready. You can upload any photo or grab the current 3D Astrolabe angle in one click.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script type="module" src="videoStudio.js"></script>
 </body>
 </html>

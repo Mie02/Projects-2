@@ -20,50 +20,6 @@
   const statCats   = document.getElementById('stat-cats');
   const statLast   = document.getElementById('stat-last');
 
-  /* ─── Starfield ─────────────────────────────────────────── */
-  function initStars() {
-    const canvas = document.getElementById('stars-canvas');
-    const ctx    = canvas.getContext('2d');
-    let stars    = [];
-
-    function resize() {
-      canvas.width  = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    function spawn() {
-      stars = [];
-      const count = Math.floor((canvas.width * canvas.height) / 6000);
-      for (let i = 0; i < count; i++) {
-        stars.push({
-          x:   Math.random() * canvas.width,
-          y:   Math.random() * canvas.height,
-          r:   Math.random() * 1.2 + 0.2,
-          a:   Math.random(),
-          da:  (Math.random() - 0.5) * 0.003,
-        });
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of stars) {
-        s.a += s.da;
-        if (s.a <= 0 || s.a >= 1) s.da *= -1;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(204, 214, 246, ${s.a})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-
-    resize();
-    spawn();
-    draw();
-    window.addEventListener('resize', () => { resize(); spawn(); });
-  }
-
   /* ─── Load data ─────────────────────────────────────────── */
   async function load() {
     showSkeletons(8);
@@ -332,7 +288,6 @@
   });
 
   /* ─── Boot ──────────────────────────────────────────────── */
-  initStars();
   load();
 
 })();
